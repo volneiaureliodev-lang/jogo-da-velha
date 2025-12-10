@@ -1,0 +1,351 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+}
+
+.app {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.status {
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  border-left: 5px solid #3498db;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.board-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.square {
+  background: #fff;
+  border: 3px solid #3498db;
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 100px;
+  height: 100px;
+  width: 100px;
+  margin: 5px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  color: #2c3e50;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.square:hover {
+  background-color: #ecf0f1;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.square:active {
+  transform: translateY(-2px);
+}
+
+.square.winning {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border-color: #229954;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.game-board {
+  flex: 1;
+  min-width: 350px;
+  background-color: #f8f9fa;
+  padding: 25px;
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== LADO DIREITO - CONTROLES ===== */
+.game-controls {
+  flex: 1;
+  min-width: 300px;
+  background-color: #f8f9fa;
+  padding: 25px;
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Estatísticas do jogo */
+.game-stats {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #3498db;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.game-stats p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+  color: #2c3e50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-stats p span {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 1.2rem;
+}
+
+.winner-text {
+  color: #2ecc71 !important;
+  font-weight: bold;
+  font-size: 1.4rem !important;
+  text-align: center;
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(39, 174, 96, 0.1));
+  border-radius: 8px;
+  animation: celebrate 1.2s infinite alternate;
+  display: block !important;
+  justify-content: center !important;
+}
+
+.draw-text {
+  color: #f39c12 !important;
+  font-weight: bold;
+  font-size: 1.4rem !important;
+  text-align: center;
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), rgba(231, 126, 34, 0.1));
+  border-radius: 8px;
+  display: block !important;
+  justify-content: center !important;
+}
+
+@keyframes celebrate {
+  0% { 
+    transform: scale(1); 
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+  }
+  100% { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+  }
+}
+
+/* Botão de reiniciar */
+.reset-button {
+  padding: 18px 25px;
+  background: linear-gradient(135deg, #0b08b3, #c21906);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+  margin-top: 10px;
+}
+
+.reset-button:hover {
+  background: linear-gradient(135deg, #c0392b, #a93226);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+}
+
+.reset-button:active {
+  transform: translateY(-2px);
+}
+
+.reset-button::before {
+  content: '🔄';
+  font-size: 1.4rem;
+}
+
+/* Instruções do jogo */
+.game-instructions {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #9b59b6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.game-instructions h3 {
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  text-align: center;
+  background: linear-gradient(90deg, #9b59b6, #8e44ad);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.game-instructions ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.game-instructions li {
+  margin-bottom: 12px;
+  color: #34495e;
+  line-height: 1.5;
+  font-size: 1rem;
+  padding-left: 5px;
+}
+
+.game-instructions li::marker {
+  color: #9b59b6;
+  font-size: 1.2em;
+}
+
+/* Remove estilos antigos */
+.game-info {
+  display: none;
+}
+
+/* Ajustes para responsividade */
+@media (max-width: 768px) {
+  .game {
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .game-board, .game-controls {
+    min-width: 100%;
+  }
+  
+  .square {
+    font-size: 2.5rem;
+    height: 85px;
+    width: 85px;
+    line-height: 85px;
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+  }
+  
+  .status {
+    font-size: 1.4rem;
+    padding: 12px;
+  }
+  
+  .reset-button {
+    font-size: 1.2rem;
+    padding: 16px 20px;
+  }
+  
+  .game-stats p {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .square {
+    font-size: 2rem;
+    height: 70px;
+    width: 70px;
+    line-height: 70px;
+  }
+  
+  .app {
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 1.9rem;
+  }
+  
+  .status {
+    font-size: 1.2rem;
+  }
+  
+  .game-stats p {
+    font-size: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .game-stats p span {
+    font-size: 1.1rem;
+  }
+  
+  .game-instructions h3 {
+    font-size: 1.3rem;
+  }
+  
+  .game-instructions li {
+    font-size: 0.95rem;
+  }
+  
+  .reset-button {
+    font-size: 1.1rem;
+    padding: 14px 18px;
+  }
+}
